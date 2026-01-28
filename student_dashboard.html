@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>EduSelect Pro</h1>
+        </div>
+        <nav>
+            <a href="/index.html" id="nav-home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="/student_dashboard.html" id="nav-dashboard" class="active">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/colleges.html" id="nav-colleges">
+                <i class="fas fa-university"></i> Colleges
+            </a>
+            <a href="/compare.html" id="nav-compare">
+                <i class="fas fa-balance-scale"></i> Compare
+            </a>
+        </nav>
+        <div class="user-info">
+            <span>Welcome, Alex Johnson</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <h2 class="title">Student Dashboard</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Welcome back, Alex! Here you can manage your college search, compare institutions, and track your applications.
+        </p>
+        
+        <div class="dashboard-container">
+            <a href="/colleges.html" class="card-link">
+                <div class="card">
+                    <i class="fas fa-search"></i>
+                    <h3>Search Colleges</h3>
+                    <p>Find colleges based on your preferences and criteria</p>
+                </div>
+            </a>
+            
+            <a href="/compare.html" class="card-link">
+                <div class="card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Compare Colleges</h3>
+                    <p>Side-by-side comparison of selected colleges</p>
+                    <span class="badge" id="compare-count">0 college(s) selected</span>
+                </div>
+            </a>
+            
+            <div class="card" onclick="viewSavedColleges()">
+                <i class="fas fa-bookmark"></i>
+                <h3>Saved Colleges</h3>
+                <p>Access your shortlisted colleges</p>
+                <span class="badge success">5 college(s) saved</span>
+            </div>
+            
+            <div class="card" onclick="viewApplicationStatus()">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Application Status</h3>
+                <p>Track your college applications</p>
+                <span class="badge secondary">2 applications pending</span>
+            </div>
+            
+            <div class="card" onclick="viewRecommendations()">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Personalized Recommendations</h3>
+                <p>Colleges matched to your profile</p>
+            </div>
+            
+            <div class="card" onclick="viewProfile()">
+                <i class="fas fa-user-circle"></i>
+                <h3>My Profile</h3>
+                <p>Update your personal information and preferences</p>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="activity-label">College Views</div>
+                    <div class="activity-value">12</div>
+                    <div class="activity-subtext">Last 7 days</div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-label">Comparisons Made</div>
+                    <div class="activity-value" id="comparison-count">0</div>
+                    <div class="activity-subtext">Currently in list</div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-label">Application Deadline</div>
+                    <div class="activity-value accent">May 15</div>
+                    <div class="activity-subtext">Next deadline</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="stats-section">
+            <h3><i class="fas fa-chart-pie"></i> Quick Stats</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Colleges Viewed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <div>
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Applications Submitted</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Colleges Saved</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Upcoming Deadlines</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EduSelect Pro</h3>
+                <p>Your trusted partner in making informed college decisions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/colleges.html">Colleges</a></li>
+                    <li><a href="/compare.html">Compare</a></li>
+                    <li><a href="/student_dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> help@eduselectpro.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 EduSelect Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">College added to comparison!</span>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

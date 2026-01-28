@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Colleges</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>EduSelect Pro</h1>
+        </div>
+        <nav>
+            <a href="/index.html" id="nav-home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="/student_dashboard.html" id="nav-dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/colleges.html" id="nav-colleges">
+                <i class="fas fa-university"></i> Colleges
+            </a>
+            <a href="/compare.html" id="nav-compare" class="active">
+                <i class="fas fa-balance-scale"></i> Compare
+            </a>
+        </nav>
+        <div class="user-info">
+            <span>Welcome, Alex Johnson</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Comparison Section -->
+    <div class="compare-container">
+        <h2 class="title">College Comparison</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Compare up to 4 colleges side-by-side. Select criteria that matter most to you.
+        </p>
+
+        <!-- Comparison Controls -->
+        <div class="compare-controls">
+            <div class="control-left">
+                <button class="btn btn-secondary" onclick="addMoreColleges()">
+                    <i class="fas fa-plus"></i> Add More Colleges
+                </button>
+                <button class="btn btn-outline" onclick="clearComparison()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            <div class="control-right">
+                <button class="btn" onclick="printComparison()">
+                    <i class="fas fa-print"></i> Print Comparison
+                </button>
+                <button class="btn btn-secondary" onclick="saveComparison()">
+                    <i class="fas fa-download"></i> Save as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="compare-table-container">
+            <table class="compare-table" id="compare-table">
+                <thead>
+                    <tr>
+                        <th>Criteria</th>
+                        <!-- College headers will be dynamically inserted here -->
+                    </tr>
+                </thead>
+                <tbody id="compare-tbody">
+                    <!-- Comparison rows will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+            <i class="fas fa-balance-scale"></i>
+            <h3>No colleges to compare</h3>
+            <p>Add colleges from the colleges page to start comparing</p>
+            <a href="/colleges.html" class="btn btn-secondary">
+                <i class="fas fa-university"></i> Browse Colleges
+            </a>
+        </div>
+
+        <!-- Comparison Summary -->
+        <div class="summary-section" id="summary-section" style="display: none;">
+            <h3><i class="fas fa-chart-bar"></i> Comparison Summary</h3>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-label">Best Rating</div>
+                    <div class="summary-value" id="best-rating">-</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Lowest Fees</div>
+                    <div class="summary-value" id="lowest-fees">-</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Highest Placement</div>
+                    <div class="summary-value" id="highest-placement">-</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Best Package</div>
+                    <div class="summary-value" id="best-package">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="recommendation-section" id="recommendation-section" style="display: none;">
+            <h3><i class="fas fa-star"></i> Our Recommendation</h3>
+            <div class="recommendation-card">
+                <div class="recommendation-header">
+                    <h4 id="recommended-college">College Name</h4>
+                    <span class="badge success">RECOMMENDED</span>
+                </div>
+                <p id="recommendation-reason">Based on your preferences and comparison metrics, this college offers the best overall value.</p>
+                <button class="btn" onclick="viewRecommendedCollege()">
+                    <i class="fas fa-info-circle"></i> View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EduSelect Pro</h3>
+                <p>Your trusted partner in making informed college decisions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/colleges.html">Colleges</a></li>
+                    <li><a href="/compare.html">Compare</a></li>
+                    <li><a href="/student_dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Need Help?</h3>
+                <p><i class="fas fa-question-circle"></i> Visit our Help Center</p>
+                <p><i class="fas fa-headset"></i> 24/7 Support Available</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 EduSelect Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">College added to comparison!</span>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

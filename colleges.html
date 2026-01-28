@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Colleges - EduSelect Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* Additional inline styles for this page */
+        .quick-stats {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .stat-box .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-box .label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .college-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tag {
+            background: #e8f4fc;
+            color: #3498db;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid #3498db;
+        }
+        
+        .filter-tag.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .sort-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .sort-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>EduSelect Pro</h1>
+        </div>
+        <nav>
+            <a href="/index.html" id="nav-home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="/student_dashboard.html" id="nav-dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/colleges.html" id="nav-colleges" class="active">
+                <i class="fas fa-university"></i> Colleges
+            </a>
+            <a href="/compare.html" id="nav-compare">
+                <i class="fas fa-balance-scale"></i> Compare
+            </a>
+        </nav>
+        <div class="user-info">
+            <span>Welcome, Alex Johnson</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="college-container">
+        <h2 class="title">Available Colleges</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Browse through our extensive list of colleges. Filter by location, rating, or course to find your perfect match.
+        </p>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-box">
+                <div class="number">156</div>
+                <div class="label">Total Colleges</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">24</div>
+                <div class="label">Engineering</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">18</div>
+                <div class="label">Medical</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">32</div>
+                <div class="label">Business</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">82</div>
+                <div class="label">Arts & Science</div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h3 class="filter-title"><i class="fas fa-filter"></i> Filter Colleges</h3>
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label for="location-filter"><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <select id="location-filter">
+                        <option value="">All Locations</option>
+                        <option value="Bangalore">Bangalore, Karnataka</option>
+                        <option value="Delhi">Delhi, NCR</option>
+                        <option value="Chennai">Chennai, Tamil Nadu</option>
+                        <option value="Kochi">Kochi, Kerala</option>
+                        <option value="Mumbai">Mumbai, Maharashtra</option>
+                        <option value="Hyderabad">Hyderabad, Telangana</option>
+                        <option value="Pune">Pune, Maharashtra</option>
+                        <option value="Kolkata">Kolkata, West Bengal</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="course-filter"><i class="fas fa-graduation-cap"></i> Course Type</label>
+                    <select id="course-filter">
+                        <option value="">All Courses</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Business">Business</option>
+                        <option value="Arts">Arts & Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Law">Law</option>
+                        <option value="Architecture">Architecture</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rating-filter"><i class="fas fa-star"></i> Minimum Rating</label>
+                    <select id="rating-filter">
+                        <option value="0">All Ratings</option>
+                        <option value="3">3+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="4.5">4.5+ Stars</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="placement-filter"><i class="fas fa-briefcase"></i> Min Placement %</label>
+                    <select id="placement-filter">
+                        <option value="0">Any</option>
+                        <option value="70">70%+</option>
+                        <option value="80">80%+</option>
+                        <option value="85">85%+</option>
+                        <option value="90">90%+</option>
+                        <option value="95">95%+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="fees-filter"><i class="fas fa-rupee-sign"></i> Max Fees (per year)</label>
+                    <select id="fees-filter">
+                        <option value="0">Any</option>
+                        <option value="50000">Under ₹50,000</option>
+                        <option value="100000">Under ₹1,00,000</option>
+                        <option value="200000">Under ₹2,00,000</option>
+                        <option value="500000">Under ₹5,00,000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-secondary" onclick="applyFilters()">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    <button class="btn btn-outline" onclick="resetFilters()" style="margin-top: 5px;">
+                        <i class="fas fa-redo"></i> Reset All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quick Filter Tags -->
+            <div class="college-filters">
+                <span class="filter-tag active" onclick="filterByType('all')">All Colleges</span>
+                <span class="filter-tag" onclick="filterByType('top-rated')"><i class="fas fa-crown"></i> Top Rated</span>
+                <span class="filter-tag" onclick="filterByType('government')"><i class="fas fa-landmark"></i> Government</span>
+                <span class="filter-tag" onclick="filterByType('private')"><i class="fas fa-building"></i> Private</span>
+                <span class="filter-tag" onclick="filterByType('affordable')"><i class="fas fa-rupee-sign"></i> Affordable</span>
+                <span class="filter-tag" onclick="filterByType('placement')"><i class="fas fa-briefcase"></i> High Placement</span>
+            </div>
+        </div>
+
+        <!-- Sort Options -->
+        <div class="sort-options">
+            <div>
+                <span style="font-weight: 600; color: #2c3e50;">Sort by:</span>
+                <select class="sort-select" onchange="sortColleges(this.value)">
+                    <option value="rating-desc">Rating: High to Low</option>
+                    <option value="rating-asc">Rating: Low to High</option>
+                    <option value="fees-asc">Fees: Low to High</option>
+                    <option value="fees-desc">Fees: High to Low</option>
+                    <option value="placement-desc">Placement: High to Low</option>
+                    <option value="name-asc">Name: A to Z</option>
+                    <option value="name-desc">Name: Z to A</option>
+                </select>
+            </div>
+            <div style="color: #666; font-size: 0.9rem;">
+                Showing <span id="college-count" style="font-weight: 700; color: #2c3e50;">6</span> of 156 colleges
+            </div>
+        </div>
+
+        <!-- Colleges Grid -->
+        <div class="colleges-grid" id="colleges-grid">
+            <!-- College cards will be dynamically inserted here by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button class="btn btn-outline" onclick="loadMoreColleges()" style="padding: 0.8rem 2rem;">
+                <i class="fas fa-plus"></i> Load More Colleges
+            </button>
+        </div>
+
+        <!-- Results Info -->
+        <div class="results-info" id="results-info">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <i class="fas fa-info-circle"></i> 
+                    <span id="filter-info">Showing all colleges. Use filters to narrow down results.</span>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" onclick="window.location.href='/compare.html'">
+                        <i class="fas fa-balance-scale"></i> 
+                        Compare Selected (<span id="compare-count">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EduSelect Pro</h3>
+                <p>Your trusted partner in making informed college decisions. We help students and parents find the perfect educational institution.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/colleges.html"><i class="fas fa-university"></i> Colleges</a></li>
+                    <li><a href="/compare.html"><i class="fas fa-balance-scale"></i> Compare Colleges</a></li>
+                    <li><a href="/student_dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Knowledge City</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@eduselectpro.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 EduSelect Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">College added to comparison!</span>
+    </div>
+
+    <!-- College Details Modal -->
+    <div id="college-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <h3 id="modal-college-name">College Name</h3>
+                <p id="modal-college-location"></p>
+            </div>
+            <div id="modal-college-details">
+                <!-- College details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // College Data (extended)
+        const colleges = [
+            {
+                id: 1,
+                name: "ABC Engineering College",
+                location: "Bangalore, Karnataka",
+                rating: 4.5,
+                courses: ["Computer Science", "Electronics & Communication", "Mechanical Engineering", "Civil Engineering"],
+                fees: "₹85,000/year",
+                placement: "92%",
+                avgPackage: "₹8.5 LPA",
+                highestPackage: "₹22 LPA",
+                established: 1998,
+                accreditation: "NAAC A+",
+                facilities: ["Hostel", "Library", "Sports", "Labs"],
+                features: ["Industry Connect", "Research Focus", "International Exchange"],
+                type: "Engineering",
+                category: "private",
+                hostel: true,
+                scholarship: true
+            },
+            {
+                id: 2,
+                name: "XYZ University",
+                location: "Delhi, NCR",
+                rating: 4.7,
+                courses: ["Business Administration", "Computer Science", "Data Science", "Artificial Intelligence"],
+                fees: "₹1,20,000/year",
+                placement: "95%",
+                avgPackage: "₹10.2 LPA",
+                highestPackage: "₹28 LPA",
+                established: 2005,
+                accreditation: "NAAC A++",
+                facilities: ["Hostel", "Library", "Gym", "Cafeteria", "Sports Complex"],
+                features: ["Startup Incubator", "Global Alumni", "Corporate Partnerships"],
+                type: "Business",
+                category: "private",
+                hostel: true,
+                scholarship: true
+            },
+            {
+                id: 3,
+                name: "PQR Medical College",
+                location: "Chennai, Tamil Nadu",
+                rating: 4.8,
+                courses: ["MBBS", "MD", "MS", "Nursing"],
+                fees: "₹2,50,000/year",
+                placement: "88%",
+                avgPackage: "₹7.8 LPA",
+                highestPackage: "₹18 LPA",
+                established: 1985,
+                accreditation: "MCI Approved",
+                facilities: ["Hospital", "Hostel", "Library", "Research Center"],
+                features: ["Teaching Hospital", "Research Grants", "International Conferences"],
+                type: "Medical",
+                category: "government",
+                hostel: true,
+                scholarship: false
+            },
+            {
+                id: 4,
+                name: "LMN Arts & Science College",
+                location: "Kochi, Kerala",
+                rating: 4.3,
+                courses: ["B.Sc Physics", "B.A English", "B.Com", "BBA"],
+                fees: "₹45,000/year",
+                placement: "78%",
+                avgPackage: "₹4.2 LPA",
+                highestPackage: "₹12 LPA",
+                established: 1975,
+                accreditation: "NAAC A",
+                facilities: ["Library", "Auditorium", "Sports", "Computer Lab"],
+                features: ["Cultural Activities", "Placement Training", "Skill Development"],
+                type: "Arts",
+                category: "government",
+                hostel: false,
+                scholarship: true
+            },
+            {
+                id: 5,
+                name: "Global Business School",
+                location: "Mumbai, Maharashtra",
+                rating: 4.6,
+                courses: ["MBA", "BBA", "PGDM", "Executive MBA"],
+                fees: "₹3,50,000/year",
+                placement: "96%",
+                avgPackage: "₹12.5 LPA",
+                highestPackage: "₹35 LPA",
+                established: 2000,
+                accreditation: "AICTE Approved",
+                facilities: ["Hostel", "Library", "Case Study Rooms", "Auditorium"],
+                features: ["Industry Visits", "International Faculty", "Case Based Learning"],
+                type: "Business",
+                category: "private",
+                hostel: true,
+                scholarship: false
+            },
+            {
+                id: 6,
+                name: "Innovation Tech Institute",
+                location: "Hyderabad, Telangana",
+                rating: 4.4,
+                courses: ["Computer Science", "IT", "Cyber Security", "Cloud Computing"],
+                fees: "₹95,000/year",
+                placement: "90%",
+                avgPackage: "₹7.8 LPA",
+                highestPackage: "₹20 LPA",
+                established: 2010,
+                accreditation: "UGC Approved",
+                facilities: ["Hostel", "24/7 Lab", "Library", "Innovation Center"],
+                features: ["Hackathons", "Startup Support", "Industry Projects"],
+                type: "Technology",
+                category: "private",
+                hostel: true,
+                scholarship: true
+            }
+        ];
+
+        // Comparison array
+        let comparisonList = JSON.parse(localStorage.getItem('comparisonList')) || [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderColleges();
+            updateComparisonCount();
+        });
+
+        // Render colleges
+      function renderColleges() {
+            const container = document.getElementById('colleges-grid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            colleges.forEach(college => {
+                const isInComparison = comparisonList.some(c => c.id === college.id);
+                
+                const collegeCard = document.createElement('div');
+                collegeCard.className = 'college-card';
+                collegeCard.innerHTML = `
+                    <div class="college-header">
+                        <div class="college-rating">
+                            ${getStarRating(college.rating)}
+                            <span>${college.rating}/5</span>
+                        </div>
+                        <h3>${college.name}</h3>
+                        <div class="college-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${college.location}
+                        </div>
+                        <div class="college-badge">${college.accreditation}</div>
+                    </div>
+                    <div class="college-content">
+                        <div class="college-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Established</span>
+                                <span class="detail-value">${college.established}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Average Fees</span>
+                                <span class="detail-value">${college.fees}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Placement Rate</span>
+                                <span class="detail-value">${college.placement}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Avg. Package</span>
+                                <span class="detail-value">${college.avgPackage}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="college-features">
+                            ${college.features.map(feature => `<span class="feature">${feature}</span>`).join('')}
+                        </div>
+                        
+                        <div class="college-actions">
+                            <button class="btn btn-secondary compare-btn-${college.id}" 
+                                    onclick="addToCompare(${college.id})"
+                                    ${isInComparison ? 'disabled style="background-color: #95a5a6;"' : ''}>
+                                <i class="fas fa-balance-scale"></i> 
+                                ${isInComparison ? 'Added to Compare' : 'Add to Compare'}
+                            </button>
+                            <button class="btn btn-outline" onclick="viewCollegeDetails(${college.id})">
+                                <i class="fas fa-info-circle"></i> View Details
+                            </button>
+                            <button class="btn" onclick="saveCollege(${college.id})">
+                                <i class="fas fa-bookmark"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(collegeCard);
+            });
+        }
+
+        // Helper functions
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            if (!notification || !notificationText) return;
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // College functions
+        function addToCompare(collegeId) {
+            const college = colleges.find(c => c.id === collegeId);
+            
+            if (!college) {
+                showNotification('College not found!', 'error');
+                return;
+            }
+            
+            if (comparisonList.some(c => c.id === collegeId)) {
+                showNotification('College already in comparison list!', 'info');
+                return;
+            }
+            
+            if (comparisonList.length >= 4) {
+                showNotification('Cannot add more than 4 colleges to comparison!', 'error');
+                return;
+            }
+            
+            comparisonList.push(college);
+            localStorage.setItem('comparisonList', JSON.stringify(comparisonList));
+            
+            updateComparisonCount();
+            showNotification(`${college.name} added to comparison!`);
+            
+            const button = document.querySelector(`.compare-btn-${collegeId}`);
+            if (button) {
+                button.innerHTML = '<i class="fas fa-check"></i> Added to Compare';
+                button.disabled = true;
+                button.style.backgroundColor = '#95a5a6';
+            }
+        }
+
+        function updateComparisonCount() {
+            const compareCount = document.getElementById('compare-count');
+            if (compareCount) {
+                compareCount.textContent = comparisonList.length;
+            }
+        }
+
+        function viewCollegeDetails(collegeId) {
+            const college = colleges.find(c => c.id === collegeId);
+            if (!college) return;
+            
+            const modal = document.getElementById('college-modal');
+            const modalName = document.getElementById('modal-college-name');
+            const modalLocation = document.getElementById('modal-college-location');
+            const modalDetails = document.getElementById('modal-college-details');
+            
+            if (!modal || !modalName || !modalLocation || !modalDetails) return;
+            
+            modalName.textContent = college.name;
+            modalLocation.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${college.location} | ${college.accreditation} | Est. ${college.established}`;
+            
+            modalDetails.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 5px;">
+                        <div style="font-weight: 600; color: #2c3e50;">Rating</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #3498db;">
+                            ${college.rating}/5 ${getStarRating(college.rating)}
+                        </div>
+                    </div>
+                    <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 5px;">
+                        <div style="font-weight: 600; color: #2c3e50;">Annual Fees</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #e74c3c;">${college.fees}</div>
+                    </div>
+                    <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 5px;">
+                        <div style="font-weight: 600; color: #2c3e50;">Placement Rate</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #2ecc71;">${college.placement}</div>
+                    </div>
+                </div>
+                
+                <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Courses Offered</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    ${college.courses.map(course => `<span style="background-color: #e8f4fc; color: #3498db; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">${course}</span>`).join('')}
+                </div>
+                
+                <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Key Features</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    ${college.features.map(feature => `<span style="background-color: #ffeaa7; color: #e17055; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">${feature}</span>`).join('')}
+                </div>
+                
+                <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Facilities</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    ${college.facilities.map(facility => `<span style="background-color: #dfe6e9; color: #636e72; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">${facility}</span>`).join('')}
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="addToCompare(${college.id}); closeModal();">
+                        <i class="fas fa-balance-scale"></i> Add to Compare
+                    </button>
+                    <button class="btn" onclick="saveCollege(${college.id}); showNotification('College saved to your list!');">
+                        <i class="fas fa-bookmark"></i> Save College
+                    </button>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('college-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Page-specific functions
+        function applyFilters() {
+            showNotification('Filters applied!', 'info');
+        }
+
+        function resetFilters() {
+            document.getElementById('location-filter').value = '';
+            document.getElementById('course-filter').value = '';
+            document.getElementById('rating-filter').value = '0';
+            document.getElementById('placement-filter').value = '0';
+            document.getElementById('fees-filter').value = '0';
+            showNotification('Filters reset!', 'info');
+        }
+
+        function filterByType(type) {
+            // Remove active class from all filter tags
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            
+            // Add active class to clicked filter tag
+            event.target.classList.add('active');
+            
+            showNotification(`Showing ${type} colleges`, 'info');
+        }
+
+        function sortColleges(sortBy) {
+            showNotification(`Sorted by ${sortBy}`, 'info');
+        }
+
+        function loadMoreColleges() {
+            showNotification('Loading more colleges...', 'info');
+        }
+
+        function saveCollege(collegeId) {
+            showNotification('College saved to favorites!');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logged out successfully!', 'info');
+                setTimeout(() => {
+                    window.location.href = '/index.html';
+                }, 1500);
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('college-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
